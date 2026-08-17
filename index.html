@@ -1,0 +1,370 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <meta
+        name="description"
+        content="Meu Devocional - acompanhamento diário da leitura bíblica"
+    >
+
+    <title>Meu Devocional</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<header class="header">
+
+    <div class="header-container">
+
+        <div class="logo">
+            <div class="logo-icon">✝</div>
+
+            <div>
+                <strong>Meu Devocional</strong>
+                <span>Leitura & reflexão</span>
+            </div>
+        </div>
+
+        <div class="book-selector">
+
+            <label for="bookSelect">
+                LIVRO DA BÍBLIA
+            </label>
+
+            <select id="bookSelect">
+            </select>
+
+        </div>
+
+        <div class="header-stats">
+
+            <div class="stat">
+                <span class="stat-icon">🔥</span>
+
+                <div>
+                    <strong id="streak">
+                        0
+                    </strong>
+
+                    <small>
+                        dias de sequência
+                    </small>
+                </div>
+            </div>
+
+            <div class="stat">
+
+                <div>
+                    <strong id="totalRead">
+                        0
+                    </strong>
+
+                    <small>
+                        capítulos lidos
+                    </small>
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</header>
+
+
+<main class="container">
+
+    <!-- HERO -->
+
+    <section class="hero">
+
+        <div class="hero-content">
+
+            <span class="eyebrow">
+                SEU MOMENTO COM A PALAVRA
+            </span>
+
+            <h1>
+                Leia com propósito.
+                <br>
+
+                <em>
+                    Permaneça constante.
+                </em>
+            </h1>
+
+            <p>
+                Acompanhe sua leitura bíblica, mantenha sua
+                sequência diária e transforme pequenos momentos
+                em um hábito de fé.
+            </p>
+
+        </div>
+
+        <div class="hero-progress">
+
+            <div class="hero-progress-icon">
+                ✓
+            </div>
+
+            <div>
+
+                <strong id="bookProgress">
+                    0/50
+                </strong>
+
+                <span id="bookProgressName">
+                    capítulos de Gênesis
+                </span>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- RESUMO -->
+
+    <section class="summary">
+
+        <div class="summary-card">
+
+            <div class="summary-icon">
+                📖
+            </div>
+
+            <div>
+
+                <strong id="summaryTotal">
+                    0
+                </strong>
+
+                <span>
+                    capítulos marcados
+                </span>
+
+            </div>
+
+        </div>
+
+
+        <div class="summary-card">
+
+            <div class="summary-icon">
+                📅
+            </div>
+
+            <div>
+
+                <strong id="summaryStreak">
+                    0
+                </strong>
+
+                <span>
+                    dias consecutivos
+                </span>
+
+            </div>
+
+        </div>
+
+
+        <div class="summary-card">
+
+            <div class="summary-icon">
+                🎯
+            </div>
+
+            <div>
+
+                <strong id="todayStatus">
+                    Ainda não
+                </strong>
+
+                <span>
+                    leitura de hoje
+                </span>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- CONTEÚDO -->
+
+    <div class="content">
+
+        <!-- CAPÍTULOS -->
+
+        <section class="chapters">
+
+            <div class="section-header">
+
+                <div>
+
+                    <span
+                        class="eyebrow"
+                        id="testament"
+                    >
+                        ANTIGO TESTAMENTO
+                    </span>
+
+                    <h2 id="bookTitle">
+                        Gênesis
+                    </h2>
+
+                    <p id="bookDescription">
+                        50 capítulos para explorar com calma.
+                    </p>
+
+                </div>
+
+
+                <div class="progress">
+
+                    <div class="progress-info">
+
+                        <strong id="percentage">
+                            0%
+                        </strong>
+
+                        <span id="progressCount">
+                            0/50
+                        </span>
+
+                    </div>
+
+                    <div class="progress-bar">
+
+                        <div
+                            id="progressFill"
+                            style="width: 0%"
+                        ></div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <div
+                class="chapter-grid"
+                id="chapterGrid"
+            >
+            </div>
+
+        </section>
+
+
+        <!-- DEVOCIONAL -->
+
+        <aside class="devotional">
+
+            <div class="devotional-header">
+
+                <div class="devotional-icon">
+                    ♡
+                </div>
+
+                <span>
+                    DEVOCIONAL DE HOJE
+                </span>
+
+            </div>
+
+
+            <div class="date">
+                📅
+                <span id="date">
+                </span>
+            </div>
+
+
+            <h3>
+                Permaneça no caminho
+            </h3>
+
+
+            <div class="verse">
+
+                <span>
+                    ❝
+                </span>
+
+                <p>
+                    Lâmpada para os meus pés é a tua
+                    palavra, e luz para o meu caminho.
+                </p>
+
+            </div>
+
+
+            <strong class="reference">
+                Salmos 119:105
+            </strong>
+
+
+            <p class="devotional-text">
+                Separe alguns minutos para ler, silenciar
+                e refletir. O importante não é a velocidade,
+                mas a constância de caminhar todos os dias.
+            </p>
+
+        </aside>
+
+    </div>
+
+
+    <!-- DICA -->
+
+    <section class="tip">
+
+        <div class="tip-icon">
+            💡
+        </div>
+
+        <div>
+
+            <strong>
+                Dica para sua leitura
+            </strong>
+
+            <p>
+                Leia o capítulo sem pressa e marque-o somente
+                depois de concluir. A constância nasce de um
+                dia de cada vez.
+            </p>
+
+        </div>
+
+    </section>
+
+</main>
+
+
+<footer>
+
+    <span>
+        Meu Devocional
+    </span>
+
+    <span>
+        Seu progresso fica salvo automaticamente neste navegador.
+    </span>
+
+</footer>
+
+
+<script src="script.js"></script>
+
+</body>
+</html>
