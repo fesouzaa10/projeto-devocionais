@@ -1,10 +1,4 @@
-// ==========================================
-// LIVROS DA BÍBLIA
-// ==========================================
-
 const books = [
-
-    // ANTIGO TESTAMENTO
 
     {
         id: "genesis",
@@ -473,22 +467,12 @@ const books = [
 
 ];
 
-
-// ==========================================
-// VARIÁVEIS
-// ==========================================
-
 const STORAGE_KEY =
     "meu-devocional-progress";
 
 let selectedBookId = "genesis";
 
 let progress = loadProgress();
-
-
-// ==========================================
-// ELEMENTOS HTML
-// ==========================================
 
 const bookSelect =
     document.getElementById("bookSelect");
@@ -538,11 +522,6 @@ const todayStatus =
 const dateElement =
     document.getElementById("date");
 
-
-// ==========================================
-// LOCAL STORAGE
-// ==========================================
-
 function loadProgress() {
 
     try {
@@ -572,11 +551,6 @@ function saveProgress() {
 
 }
 
-
-// ==========================================
-// DATA
-// ==========================================
-
 function getChapterKey(
     bookId,
     chapter
@@ -601,11 +575,6 @@ function isChapterRead(
     return Boolean(progress[key]);
 
 }
-
-
-// ==========================================
-// SELEÇÃO DE LIVRO
-// ==========================================
 
 function populateBooks() {
 
@@ -684,11 +653,6 @@ bookSelect.addEventListener(
 
     }
 );
-
-
-// ==========================================
-// RENDER LIVRO
-// ==========================================
 
 function renderBook() {
 
@@ -798,11 +762,6 @@ function renderBook() {
 
 }
 
-
-// ==========================================
-// MARCAR CAPÍTULO
-// ==========================================
-
 function toggleChapter(
     bookId,
     chapter
@@ -834,11 +793,6 @@ function toggleChapter(
     updateGlobalStats();
 
 }
-
-
-// ==========================================
-// PROGRESSO DO LIVRO
-// ==========================================
 
 function updateBookProgress(
     book,
@@ -874,11 +828,6 @@ function updateBookProgress(
 
 }
 
-
-// ==========================================
-// DATA ATUAL
-// ==========================================
-
 function getToday() {
 
     const date =
@@ -902,11 +851,6 @@ function getToday() {
 
 }
 
-
-// ==========================================
-// CALCULAR STREAK
-// ==========================================
-
 function calculateStreak() {
 
     const dates =
@@ -917,12 +861,6 @@ function calculateStreak() {
 
     let current =
         getToday();
-
-
-    /*
-     * Se o usuário ainda não leu hoje,
-     * verificamos se ele leu ontem.
-     */
 
     if (!dates.has(current)) {
 
@@ -956,11 +894,6 @@ function calculateStreak() {
     return count;
 
 }
-
-
-// ==========================================
-// ALTERAR DATA
-// ==========================================
 
 function changeDate(
     dateString,
@@ -1005,11 +938,6 @@ function changeDate(
 
 }
 
-
-// ==========================================
-// ESTATÍSTICAS GERAIS
-// ==========================================
-
 function updateGlobalStats() {
 
     const total =
@@ -1052,11 +980,6 @@ function updateGlobalStats() {
 
 }
 
-
-// ==========================================
-// DATA DO DEVOCIONAL
-// ==========================================
-
 function updateDate() {
 
     const date =
@@ -1076,11 +999,6 @@ function updateDate() {
         date;
 
 }
-
-
-// ==========================================
-// INICIALIZAÇÃO
-// ==========================================
 
 function init() {
 
