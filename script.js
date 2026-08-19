@@ -467,6 +467,94 @@ const books = [
 
 ];
 
+const devotionals = [
+
+    {
+        title: "Permaneça no caminho",
+        verse: "Lâmpada para os meus pés é a tua palavra, e luz para o meu caminho.",
+        reference: "Salmos 119:105",
+        text: "Separe alguns minutos para ler, silenciar e refletir. O importante não é a velocidade, mas a constância de caminhar todos os dias."
+    },
+
+    {
+        title: "Confie no Senhor",
+        verse: "Confia no Senhor de todo o teu coração e não te estribes no teu próprio entendimento.",
+        reference: "Provérbios 3:5",
+        text: "Nem sempre teremos todas as respostas. Ainda assim, podemos escolher confiar em Deus e seguir em frente com fé."
+    },
+
+    {
+        title: "Não tenha medo",
+        verse: "Não temas, porque eu sou contigo; não te assombres, porque eu sou o teu Deus.",
+        reference: "Isaías 41:10",
+        text: "Nos momentos de insegurança, lembre-se de que você não precisa enfrentar tudo sozinho. Deus permanece presente."
+    },
+
+    {
+        title: "Encontre descanso",
+        verse: "Vinde a mim, todos os que estais cansados e sobrecarregados, e eu vos aliviarei.",
+        reference: "Mateus 11:28",
+        text: "Existem dias em que o coração pesa. Use este momento para descansar sua mente e entregar suas preocupações a Deus."
+    },
+
+    {
+        title: "Tenha esperança",
+        verse: "Porque eu bem sei os pensamentos que penso de vós, diz o Senhor; pensamentos de paz e não de mal.",
+        reference: "Jeremias 29:11",
+        text: "Mesmo quando o caminho parece incerto, continue caminhando. A esperança nos ajuda a enxergar além das circunstâncias atuais."
+    },
+
+    {
+        title: "Seja forte",
+        verse: "Sê forte e corajoso; não temas, nem te espantes, porque o Senhor teu Deus é contigo.",
+        reference: "Josué 1:9",
+        text: "Coragem não significa ausência de medo. Significa continuar mesmo quando o medo aparece."
+    },
+
+    {
+        title: "Entregue suas preocupações",
+        verse: "Lançando sobre ele toda a vossa ansiedade, porque ele tem cuidado de vós.",
+        reference: "1 Pedro 5:7",
+        text: "Você não precisa carregar sozinho aquilo que pesa no seu coração. Entregue suas preocupações e confie no cuidado de Deus."
+    },
+
+    {
+        title: "Continue perseverando",
+        verse: "E não nos cansemos de fazer o bem, porque a seu tempo ceifaremos, se não houvermos desfalecido.",
+        reference: "Gálatas 6:9",
+        text: "Nem todo resultado aparece imediatamente. Continue fazendo o bem e permanecendo firme, mesmo quando não consegue enxergar os frutos."
+    },
+
+    {
+        title: "Busque primeiro",
+        verse: "Buscai primeiro o reino de Deus, e a sua justiça, e todas estas coisas vos serão acrescentadas.",
+        reference: "Mateus 6:33",
+        text: "Antes de permitir que as preocupações ocupem todo o seu pensamento, reserve um momento para colocar Deus no centro do seu dia."
+    },
+
+    {
+        title: "Deus é o seu refúgio",
+        verse: "Deus é o nosso refúgio e fortaleza, socorro bem presente nas tribulações.",
+        reference: "Salmos 46:1",
+        text: "Quando tudo parecer instável, lembre-se de onde está sua segurança. Deus permanece sendo refúgio nos momentos difíceis."
+    },
+
+    {
+        title: "Caminhe pela fé",
+        verse: "Porque andamos por fé, e não por vista.",
+        reference: "2 Coríntios 5:7",
+        text: "Nem sempre será possível enxergar o próximo passo. Às vezes, é justamente nesses momentos que a fé precisa assumir a direção."
+    },
+
+    {
+        title: "Alegre-se hoje",
+        verse: "Este é o dia que fez o Senhor; regozijemo-nos e alegremo-nos nele.",
+        reference: "Salmos 118:24",
+        text: "Hoje é uma oportunidade única. Valorize o presente, agradeça pelas pequenas coisas e aproveite o dia que Deus colocou diante de você."
+    }
+
+];
+
 const STORAGE_KEY =
     "meu-devocional-progress";
 
@@ -982,6 +1070,8 @@ function updateGlobalStats() {
 
 function updateDate() {
 
+    const today = new Date();
+
     const date =
         new Intl.DateTimeFormat(
             "pt-BR",
@@ -990,16 +1080,65 @@ function updateDate() {
                 day: "numeric",
                 month: "long"
             }
-        ).format(
-            new Date()
-        );
+        ).format(today);
 
 
-    dateElement.textContent =
-        date;
+    dateElement.textContent = date;
+
+
+    updateDevotional(today);
 
 }
 
+function updateDevotional(date) {
+
+    const dayOfYear =
+        Math.floor(
+            (
+                date -
+                new Date(
+                    date.getFullYear(),
+                    0,
+                    0
+                )
+            ) /
+            (1000 * 60 * 60 * 24)
+        );
+
+
+    const index =
+        dayOfYear %
+        devotionals.length;
+
+
+    const devotional =
+        devotionals[index];
+
+
+    document.querySelector(
+        ".devotional h3"
+    ).textContent =
+        devotional.title;
+
+
+    document.querySelector(
+        ".verse p"
+    ).textContent =
+        devotional.verse;
+
+
+    document.querySelector(
+        ".reference"
+    ).textContent =
+        devotional.reference;
+
+
+    document.querySelector(
+        ".devotional-text"
+    ).textContent =
+        devotional.text;
+
+}
 function init() {
 
     populateBooks();
